@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETASA Website Launch Countdown</title>
+  <meta name="description" content="Excel Tutoring Academy SA website launch countdown. ETASA is coming back with a premium online learning platform for Grade 10–12 learners." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#050505; --white:#fff; --muted:#6b7280; --line:#e5e7eb; --gold:#c89b3c; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100vh; font-family:Inter,system-ui,sans-serif; color:var(--black);
+      background: radial-gradient(circle at 20% 10%, rgba(200,155,60,.16), transparent 28%),
+                  radial-gradient(circle at 80% 80%, rgba(0,0,0,.08), transparent 30%),
+                  linear-gradient(135deg,#fff 0%,#f4f4f5 45%,#fff 100%);
+      display:flex; align-items:center; justify-content:center; padding:32px; overflow-x:hidden;
+    }
+    .page {
+      width:min(1180px,100%); min-height:720px; background:rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.08); border-radius:34px; box-shadow:0 30px 90px rgba(0,0,0,.12);
+      overflow:hidden; position:relative; backdrop-filter:blur(16px);
+    }
+    .page:before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px);
+      background-size:44px 44px; opacity:.35; pointer-events:none;
+    }
+    header {
+      position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between;
+      padding:30px 38px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.78);
+    }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .mark {
+      width:48px; height:48px; border-radius:16px; background:#000; color:#fff; display:grid; place-items:center;
+      font-weight:900; letter-spacing:-2px; box-shadow:0 14px 30px rgba(0,0,0,.18); position:relative;
+    }
+    .mark:after { content:""; position:absolute; right:-5px; bottom:-5px; width:16px; height:16px; border-radius:50%; background:var(--gold); border:3px solid #fff; }
+    .brand h1 { font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase; line-height:1.1; }
+    .brand p { font-size:.78rem; color:var(--muted); margin-top:4px; letter-spacing:.05em; }
+    .badge { border:1px solid #111; border-radius:999px; padding:10px 16px; font-size:.82rem; font-weight:700; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.06); }
+    main { position:relative; z-index:2; display:grid; grid-template-columns:1.12fr .88fr; gap:28px; padding:58px 38px 36px; }
+    .hero { padding:18px 8px 18px 10px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:.82rem; text-transform:uppercase; letter-spacing:.22em; font-weight:800; margin-bottom:22px; }
+    .eyebrow span { width:48px; height:2px; background:var(--gold); display:inline-block; }
+    .hero h2 { font-size:clamp(3.2rem,7vw,6.9rem); line-height:.88; letter-spacing:-.08em; font-weight:900; max-width:760px; }
+    .hero h2 strong { display:block; color:transparent; -webkit-text-stroke:2px #000; letter-spacing:-.075em; }
+    .hero-copy { max-width:650px; margin-top:26px; font-size:1.12rem; line-height:1.75; color:#333; }
+    .hero-copy b { color:#000; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 22px; border-radius:14px; text-decoration:none; font-weight:800; font-size:.92rem; transition:.2s ease; border:1px solid #000; }
+    .btn-primary { background:#000; color:#fff; box-shadow:0 18px 34px rgba(0,0,0,.18); }
+    .btn-secondary { background:#fff; color:#000; }
+    .btn:hover { transform:translateY(-2px); }
+    .countdown-card { background:#060606; color:#fff; border-radius:28px; padding:30px; box-shadow:0 24px 60px rgba(0,0,0,.25); align-self:stretch; position:relative; overflow:hidden; }
+    .countdown-card:before { content:""; position:absolute; inset:-40%; background:radial-gradient(circle,rgba(200,155,60,.32),transparent 34%); animation:rotateGlow 14s linear infinite; }
+    @keyframes rotateGlow { to { transform:rotate(360deg); } }
+    .countdown-inner { position:relative; z-index:2; }
+    .launch-label { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:30px; }
+    .launch-label span { color:#d1d5db; font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.18em; }
+    .live-dot { width:11px; height:11px; background:var(--gold); border-radius:50%; box-shadow:0 0 0 8px rgba(200,155,60,.18); animation:pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform:scale(.72); opacity:.75; } }
+    .timer { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .time-box { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); border-radius:18px; padding:18px 10px; text-align:center; }
+    .time-box .num { display:block; font-size:clamp(2rem,4vw,3.2rem); line-height:1; font-weight:900; letter-spacing:-.06em; }
+    .time-box .label { display:block; margin-top:8px; color:#d1d5db; font-size:.72rem; text-transform:uppercase; letter-spacing:.14em; font-weight:800; }
+    .release-note { margin-top:26px; padding:18px; border-radius:18px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); color:#f4f4f5; line-height:1.6; }
+    .features { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; padding:0 38px; }
+    .feature { background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; min-height:136px; box-shadow:0 12px 28px rgba(0,0,0,.05); }
+    .feature .icon { width:38px; height:38px; border-radius:12px; background:#000; color:#fff; display:grid; place-items:center; margin-bottom:14px; font-weight:900; }
+    .feature h3 { font-size:1rem; margin-bottom:8px; letter-spacing:-.02em; }
+    .feature p { color:var(--muted); line-height:1.55; font-size:.9rem; }
+    footer { position:relative; z-index:2; margin:26px 38px 38px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:22px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; box-shadow:0 12px 28px rgba(0,0,0,.05); }
+    .contact-list { display:flex; flex-wrap:wrap; gap:10px; }
+    .contact-item { border:1px solid var(--line); border-radius:999px; padding:10px 13px; color:#111; text-decoration:none; font-size:.85rem; font-weight:700; background:#fafafa; }
+    .footer-note { text-align:right; color:var(--muted); font-size:.82rem; line-height:1.5; }
+    @media (max-width:900px) {
+      body { padding:16px; } header { flex-direction:column; align-items:flex-start; gap:18px; padding:24px; }
+      main { grid-template-columns:1fr; padding:34px 24px; } .timer { grid-template-columns:repeat(2,1fr); }
+      .features { grid-template-columns:1fr; padding:0 24px; } footer { grid-template-columns:1fr; margin:26px 24px 24px; }
+      .footer-note { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="mark">E</div>
+        <div>
+          <h1>Excel Tutoring Academy SA</h1>
+          <p>ETASA Online Learning Platform</p>
+        </div>
+      </div>
+      <div class="badge">Website Launch Countdown</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> ETASA is back</div>
+        <h2>The Future of Learning <strong>Launches Soon</strong></h2>
+        <p class="hero-copy">
+          We are preparing to launch the official <b>Excel Tutoring Academy SA</b> website — a premium digital learning space built for excellence, discipline, and academic growth.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:exceltoturingacademysa@gmail.com">Contact ETASA</a>
+          <a class="btn btn-secondary" href="tel:0610160195">Call 061 016 0195 / 068 700 3485</a>
+        </div>
+      </section>
+
+      <aside class="countdown-card">
+        <div class="countdown-inner">
+          <div class="launch-label"><span>Launching in</span><div class="live-dot"></div></div>
+          <div class="timer" aria-label="Countdown timer">
+            <div class="time-box"><span class="num" id="days">00</span><span class="label">Days</span></div>
+            <div class="time-box"><span class="num" id="hours">15</span><span class="label">Hours</span></div>
+            <div class="time-box"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+            <div class="time-box"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+          </div>
+          <div class="release-note">
+            New look. Better learning experience. Bigger academic impact. ETASA is returning with a platform designed to support learners with structure, clarity, and confidence.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="features">
+      <div class="feature"><div class="icon">01</div><h3>Structured Learning</h3><p>Course spaces, resources, notices, and academic support organised for serious Grade 10–12 learners.</p></div>
+      <div class="feature"><div class="icon">02</div><h3>Progress Focused</h3><p>A digital learning experience built to help learners track growth, remain accountable, and prepare with purpose.</p></div>
+      <div class="feature"><div class="icon">03</div><h3>Accessible Support</h3><p>ETASA connects learners to quality academic guidance through a modern online learning environment.</p></div>
+    </section>
+
+    <footer>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:0610160195">061 016 0195</a>
+        <a class="contact-item" href="tel:0687003485">068 700 3485</a>
+        <a class="contact-item" href="mailto:exceltoturingacademysa@gmail.com">exceltoturingacademysa@gmail.com</a>
+        <a class="contact-item" href="mailto:info@exceltoturingacademysa.co.za">info@exceltoturingacademysa.co.za</a>
+      </div>
+      <p class="footer-note">© <span id="year"></span> Excel Tutoring Academy SA.<br>Empowering minds. Building futures.</p>
+    </footer>
+  </div>
+
+  <script>
+    const launchKey = "etasaLaunchTime";
+    let launchTime = localStorage.getItem(launchKey);
+    if (!launchTime) {
+      launchTime = Date.now() + 15 * 60 * 60 * 1000;
+      localStorage.setItem(launchKey, launchTime);
+    } else {
+      launchTime = Number(launchTime);
+    }
+    function pad(value) { return String(value).padStart(2, "0"); }
+    function updateCountdown() {
+      const diff = Math.max(0, launchTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = pad(days);
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+      if (diff <= 0) {
+        document.querySelector(".launch-label span").textContent = "We are live";
+        document.querySelector(".release-note").textContent = "The ETASA website launch countdown is complete. Welcome to a new digital learning experience.";
+      }
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
